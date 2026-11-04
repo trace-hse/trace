@@ -14,7 +14,7 @@ type L = string
 const t = (en: string): L => en
 
 export const SITE = {
-  brand: t('CSIRO Tech4HSE Project · CSIRO’s Data61 × UNSW'),
+  brand: t('CSIRO Tech4HSE Project · CSIRO × UNSW'),
 
   nav: {
     hse: t('Why HSE'),
@@ -225,10 +225,10 @@ export const SITE = {
       { name: 'Jiaojiao Jiang', aff: 'UNSW' },
       { name: 'Yang Song', aff: 'UNSW' },
       { name: 'Yulei Sui', aff: 'UNSW' },
-      { name: 'Zhenchang Xing', aff: 'CSIRO’s Data61' },
-      { name: 'Liming Zhu', aff: 'CSIRO’s Data61' },
+      { name: 'Zhenchang Xing', aff: 'CSIRO' },
+      { name: 'Liming Zhu', aff: 'CSIRO' },
     ],
-    affiliations: t('A CSIRO’s Data61 × UNSW collaboration, supporting the CSIRO Tech4HSE program.'),
+    affiliations: t('A CSIRO × UNSW collaboration, supporting the CSIRO Tech4HSE program.'),
   },
 
   cite: {
