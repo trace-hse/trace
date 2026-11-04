@@ -221,6 +221,7 @@ export const SITE = {
       { name: 'Zheng Gao', aff: 'UNSW', url: 'https://zhenggao-30.github.io/' },
       { name: 'Xiaoyu Li', aff: 'UNSW' },
       { name: 'Xiaoyan Feng', aff: 'Griffith University' },
+      { name: 'Feng Xu', aff: 'UNSW', url: 'https://fengxxu.github.io/' },
       { name: 'Jiaojiao Jiang', aff: 'UNSW' },
       { name: 'Yang Song', aff: 'UNSW' },
       { name: 'Yulei Sui', aff: 'UNSW' },
