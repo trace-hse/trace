@@ -131,3 +131,13 @@ test('each demo entry page has exactly one main heading', () => {
     assert.equal((out.match(/<h1\b/g) || []).length, 1)
   }
 })
+
+test('the recorded demo logo goes back to the demo chooser; the mobile fallback still goes to the project site', () => {
+  const app = readFileSync(resolve(root, 'App.tsx'), 'utf8')
+  const logo = app.match(/<a\b([^>]*)>\s*<div className="bezel p-1/)
+  assert.ok(logo, 'header logo link found')
+  assert.match(logo[1], /href="#\/demo"/)
+  assert.match(logo[1], /aria-label="TRACE home: choose a demo"/)
+  assert.match(logo[1], /focus-visible:ring-2/)
+  assert.match(app, /<a href="#\/"\s+className="mt-7 inline-flex/, 'mobile fallback button keeps its project-site link')
+})

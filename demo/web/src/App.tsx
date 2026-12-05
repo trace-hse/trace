@@ -847,7 +847,9 @@ export default function App() {
                          bg-white/70 backdrop-blur-xl ring-1 ring-slate-900/[0.05]
                          shadow-[0_1px_0_rgba(255,255,255,.6),0_8px_24px_-18px_rgba(15,23,42,.25)]">
         {                                                     }
-        <a href="#/" title="← TRACE home" className="flex shrink-0 items-center gap-3 group">
+        <a href="#/demo" title="← Choose a demo" aria-label="TRACE home: choose a demo"
+          className="flex shrink-0 items-center gap-3 group rounded-xl
+                     focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-l1-400 focus-visible:ring-offset-2">
           <div className="bezel p-1 group-hover:shadow-lift transition-shadow duration-500 ease-fluid">
             <div className="bezel-core grid place-items-center w-8 h-8
                             bg-gradient-to-br from-l1-50 to-white">
