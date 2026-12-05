@@ -62,9 +62,9 @@ test('the entry pages are English only: plain strings, no language switch, no Ch
 })
 
 test('chooser cards use the agreed plain-language names (the same as TRACE Studio online)', () => {
-  assert.equal(copy.chooser.existingTitle, 'Try recorded HSE examples')
-  assert.equal(copy.chooser.customTitle, 'Generate a custom workflow plan')
-  assert.equal(copy.chooser.pluginTitle, 'Check a log or connect your team’s computers')
+  assert.equal(copy.chooser.existingTitle, 'Recorded Agent Workflows')
+  assert.equal(copy.chooser.customTitle, 'Custom Agent Workflow')
+  assert.equal(copy.chooser.pluginTitle, 'Local Agent Workflow')
 })
 
 test('chooser offers exactly three cards, in order: recorded examples, plan generator, TRACE Console', () => {
@@ -78,7 +78,7 @@ test('chooser custom plan card links directly to the online app in the same tab'
   assert.doesNotMatch(link[1], /\btarget=/)
   assert.ok(text(link[2]).includes(copy.chooser.customBody))
   assert.ok(text(link[2]).includes(copy.chooser.customCta))
-  assert.ok(text(link[2]).includes('Runs online'))
+  assert.ok(text(link[2]).includes('Run online'))
   assert.match(copy.chooser.customBody, /simulated, not real site data/i, 'the generated plan is labelled as simulated')
   assert.doesNotMatch(text(link[2]), /desktop|on your computer/i)
 })
@@ -88,7 +88,7 @@ test('chooser recorded-examples card keeps its HSE route and says the data is sy
   assert.equal(link[1].match(/href="([^"]+)"/)[1], '#/demo?scenario=hse')
   assert.ok(text(link[2]).includes(copy.chooser.existingBody))
   assert.ok(text(link[2]).includes(copy.chooser.existingCta))
-  assert.match(copy.chooser.existingBody, /synthetic dataset and are for demo purposes only/)
+  assert.match(copy.chooser.existingBody, /synthetic demo dataset/i)
 })
 
 test('chooser plugin card links to the TRACE Console in the same tab', () => {

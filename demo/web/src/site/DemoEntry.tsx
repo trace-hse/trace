@@ -53,11 +53,11 @@ export function DemoChooserView() {
       </div>
       <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <ChoiceCard href="#/demo?scenario=hse" icon={<History size={22} />} title={c.existingTitle}
-          body={c.existingBody} cta={c.existingCta} />
+          body={c.existingBody} cta={c.existingCta} tag={c.existingTag} />
         <ChoiceCard href={STUDIO_ONLINE_URL} icon={<Cpu size={22} />} title={c.customTitle}
           body={c.customBody} cta={c.customCta} tag={c.customTag} accent />
         <ChoiceCard href={TRACE_CONSOLE_URL} icon={<PlugZap size={22} />} title={c.pluginTitle}
-          body={c.pluginBody} cta={c.pluginCta} />
+          body={c.pluginBody} cta={c.pluginCta} tag={c.pluginTag} />
       </div>
     </Shell>
   )

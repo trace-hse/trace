@@ -300,20 +300,22 @@ export const STUDIO_COPY = {
   chooser: {
     eyebrow: 'Live demo',
     title: 'How would you like to see TRACE?',
-    lede: 'Replay a recorded HSE example, generate a workflow plan for your own job, or check a log file and install TRACE on your team’s computers.',
+    lede: 'Choose how to explore TRACE — replay recorded cases instantly, run a custom workflow online, or watermark local agents with the Windows plugin and console.',
     // The three cards use the same titles and descriptions as the start page of TRACE Studio online (keep them in step).
-    existingTitle: 'Try recorded HSE examples',
+    existingTitle: 'Recorded Agent Workflows',
+    existingTag: 'Instant demo',
     existingBody:
-      'Replay the recorded HSE cases with all the website’s views. Opens instantly. These examples use a synthetic dataset and are for demo purposes only.',
-    existingCta: 'Open the HSE examples',
-    customTitle: 'Generate a custom workflow plan',
+      'Replay pre-recorded HSE cases with all TRACE views. Opens instantly — synthetic demo dataset, no model calls needed.',
+    existingCta: 'Open recorded workflows',
+    customTitle: 'Custom Agent Workflow',
     customBody:
-      'Describe a job. An AI model writes it as a step-by-step workflow plan, and two AI agents carry it out, one without and one with the watermark. You check both with your own secret key. Simulated, not real site data.',
-    customCta: 'Open the plan generator',
-    customTag: 'Runs online',
-    pluginTitle: 'Check a log or connect your team’s computers',
+      'Describe your own job in the browser. TRACE generates a step-by-step workflow plan, runs it twice — without and with a watermark — and lets you verify both with your secret key. Simulated, not real site data.',
+    customCta: 'Open custom workflow',
+    customTag: 'Run online',
+    pluginTitle: 'Local Agent Workflow',
+    pluginTag: 'Plugin + Console',
     pluginBody:
-      'Try it now: download an example log file, upload it to watch the workflow replay, and check its watermark with different keys. For teams: install TRACE on each Windows computer to add watermarks and send jobs live automatically.',
-    pluginCta: 'Open the TRACE Console',
+      'Install the TRACE plugin on a local Windows PC to watermark real AI agent runs, then sync live or upload logs to TRACE Console to replay and verify watermarks. Includes ready-to-try paired example logs.',
+    pluginCta: 'Open TRACE Console',
   },
 }
