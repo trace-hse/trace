@@ -32,7 +32,7 @@ function ChoiceCard({ href, icon, title, body, cta, tag, accent }: {
           <span className={`grid place-items-center w-11 h-11 rounded-xl ${accent ? 'bg-l2-50 text-l2-600' : 'bg-l1-50 text-l1-600'}`}>{icon}</span>
           {tag && <span className="chip bg-slate-100 text-slate-500">{tag}</span>}
         </div>
-        <h2 className="mt-6 font-display font-bold text-[19px] xl:text-[20px] leading-snug tracking-[-0.025em] lg:whitespace-nowrap text-slate-900">{title}</h2>
+        <h2 className="mt-6 font-display font-bold text-[18px] xl:text-[20px] leading-snug tracking-[-0.025em] lg:whitespace-nowrap text-slate-900">{title}</h2>
         <p className="mt-3 text-[14.5px] leading-[1.7] text-slate-600 flex-1">{body}</p>
         <span className="mt-7 inline-flex items-center gap-1.5 text-[14px] font-semibold text-l1-600">
           {cta}<ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
