@@ -37,13 +37,13 @@ function load(file) {
   Function('require', 'module', 'exports', code)(req, module, module.exports)
   return module.exports
 }
-const { STUDIO_ONLINE_URL } = load(resolve(root, 'lib/studioConfig.ts'))
+const { STUDIO_ONLINE_URL, TRACE_CONSOLE_URL } = load(resolve(root, 'lib/studioConfig.ts'))
 const entry = load(resolve(root, 'site/DemoEntry.tsx'))
 const copy = load(resolve(root, 'site/content.ts')).STUDIO_COPY
 const html = (el) => renderToStaticMarkup(el)
 const custom = () => html(React.createElement(entry.default))
 const chooser = () => html(React.createElement(entry.DemoChooserView))
-const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' ')
+const text = (s) => s.replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ')
 const links = (out) => [...out.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)]
 const card = (out, title) => {
   const link = links(out).find((match) => text(match[2]).includes(title))
@@ -61,21 +61,42 @@ test('the entry pages are English only: plain strings, no language switch, no Ch
   }
 })
 
-test('chooser Custom card links directly to the online app in the same tab', () => {
+test('chooser cards use the agreed plain-language names (the same as TRACE Studio online)', () => {
+  assert.equal(copy.chooser.existingTitle, 'Try recorded HSE examples')
+  assert.equal(copy.chooser.customTitle, 'Generate a custom workflow plan')
+  assert.equal(copy.chooser.pluginTitle, 'Check a log or connect your team’s computers')
+})
+
+test('chooser offers exactly three cards, in order: recorded examples, plan generator, TRACE Console', () => {
+  const hrefs = links(chooser()).map((match) => match[1].match(/href="([^"]+)"/)[1]).filter((href) => href !== '#/')
+  assert.deepEqual(hrefs, ['#/demo?scenario=hse', STUDIO_ONLINE_URL, TRACE_CONSOLE_URL])
+})
+
+test('chooser custom plan card links directly to the online app in the same tab', () => {
   const link = card(chooser(), copy.chooser.customTitle)
   assert.equal(link[1].match(/href="([^"]+)"/)[1], STUDIO_ONLINE_URL)
   assert.doesNotMatch(link[1], /\btarget=/)
   assert.ok(text(link[2]).includes(copy.chooser.customBody))
-  assert.ok(text(link[2]).includes('Try your own workflow'))
+  assert.ok(text(link[2]).includes(copy.chooser.customCta))
   assert.ok(text(link[2]).includes('Runs online'))
+  assert.match(copy.chooser.customBody, /simulated, not real site data/i, 'the generated plan is labelled as simulated')
   assert.doesNotMatch(text(link[2]), /desktop|on your computer/i)
 })
 
-test('chooser Existing workflows card keeps its recorded-case route and copy', () => {
-  const link = card(chooser(), 'Existing workflows')
+test('chooser recorded-examples card keeps its HSE route and says the data is synthetic', () => {
+  const link = card(chooser(), copy.chooser.existingTitle)
   assert.equal(link[1].match(/href="([^"]+)"/)[1], '#/demo?scenario=hse')
-  assert.match(text(link[2]), /Replay the recorded HSE cases\. Opens instantly, nothing to install\./)
-  assert.match(text(link[2]), /Open the recorded cases/)
+  assert.ok(text(link[2]).includes(copy.chooser.existingBody))
+  assert.ok(text(link[2]).includes(copy.chooser.existingCta))
+  assert.match(copy.chooser.existingBody, /synthetic dataset and are for demo purposes only/)
+})
+
+test('chooser plugin card links to the TRACE Console in the same tab', () => {
+  const link = card(chooser(), copy.chooser.pluginTitle)
+  assert.equal(link[1].match(/href="([^"]+)"/)[1], TRACE_CONSOLE_URL)
+  assert.doesNotMatch(link[1], /target=/)
+  assert.ok(text(link[2]).includes(copy.chooser.pluginBody))
+  assert.ok(text(link[2]).includes(copy.chooser.pluginCta))
 })
 
 test('legacy custom route renders the redirect component and replaces the location on mount', () => {

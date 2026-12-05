@@ -1,9 +1,9 @@
 import { useEffect } from 'react'
 import type { ReactNode } from 'react'
-import { ArrowRight, Cpu, History } from 'lucide-react'
+import { ArrowRight, Cpu, History, PlugZap } from 'lucide-react'
 import Logo from '../components/Logo'
 import { STUDIO_COPY as C } from './content'
-import { STUDIO_ONLINE_URL } from '../lib/studioConfig'
+import { STUDIO_ONLINE_URL, TRACE_CONSOLE_URL } from '../lib/studioConfig'
 
 function Shell({ children }: { children: ReactNode }) {
   return (
@@ -51,11 +51,13 @@ export function DemoChooserView() {
         <h1 className="mt-4 font-display font-extrabold tracking-[-0.03em] text-slate-900 text-[30px] sm:text-[40px] leading-[1.1]">{c.title}</h1>
         <p className="mt-4 text-[16px] leading-[1.7] text-slate-600">{c.lede}</p>
       </div>
-      <div className="mt-10 grid gap-5 sm:grid-cols-2">
+      <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         <ChoiceCard href="#/demo?scenario=hse" icon={<History size={22} />} title={c.existingTitle}
           body={c.existingBody} cta={c.existingCta} />
         <ChoiceCard href={STUDIO_ONLINE_URL} icon={<Cpu size={22} />} title={c.customTitle}
           body={c.customBody} cta={c.customCta} tag={c.customTag} accent />
+        <ChoiceCard href={TRACE_CONSOLE_URL} icon={<PlugZap size={22} />} title={c.pluginTitle}
+          body={c.pluginBody} cta={c.pluginCta} />
       </div>
     </Shell>
   )
