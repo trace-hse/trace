@@ -300,7 +300,7 @@ export const STUDIO_COPY = {
   chooser: {
     eyebrow: 'Live demo',
     title: 'How would you like to see TRACE?',
-    lede: 'Choose how to explore TRACE — replay recorded cases instantly, run a custom workflow online, or watermark local agents with the Windows plugin and console.',
+    lede: 'Choose how to explore TRACE — replay recorded cases instantly, run a custom workflow online, or install TRACE as a local Codex plugin with the console.',
     // The three cards use the same titles and descriptions as the start page of TRACE Studio online (keep them in step).
     existingTitle: 'Recorded Agent Workflows',
     existingTag: 'Instant demo',
@@ -315,7 +315,7 @@ export const STUDIO_COPY = {
     pluginTitle: 'Local Agent Workflow',
     pluginTag: 'Plugin + Console',
     pluginBody:
-      'Install the TRACE plugin on a local Windows PC to watermark real AI agent runs, then sync live or upload logs to TRACE Console to replay and verify watermarks. Includes ready-to-try paired example logs.',
+      'Install TRACE as a local plugin for Codex on Windows to watermark real AI agent runs, then sync live or upload logs to TRACE Console to replay and verify watermarks. Includes ready-to-try paired example logs.',
     pluginCta: 'Open TRACE Console',
   },
 }
